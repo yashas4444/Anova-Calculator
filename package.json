@@ -1,0 +1,19 @@
+{
+  "name": "anova-backend",
+  "version": "1.0.0",
+  "description": "ANOVA Calculator Backend API - MVP (one-way ANOVA)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/test_one_way_anova.js && node tests/test_two_way_anova.js && node tests/test_posthoc.js"
+  },
+  "keywords": ["anova", "statistics", "api"],
+  "author": "AI Assistant",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jstat": "^1.9.5",
+    "uuid": "^9.0.0"
+  }
+}

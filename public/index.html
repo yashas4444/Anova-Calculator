@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANOVA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 ANOVA Calculator</h1>
+            <p>Statistical Analysis of Variance with Educational Explanations</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="one-way">One-Way ANOVA</button>
+            <button class="tab-btn" data-tab="two-way">Two-Way ANOVA</button>
+            <button class="tab-btn" data-tab="about">About</button>
+        </nav>
+
+        <!-- ONE-WAY ANOVA TAB -->
+        <div id="one-way" class="tab-content active">
+            <h2>One-Way ANOVA</h2>
+            <p>Compare means across multiple groups</p>
+            
+            <div class="input-section">
+                <label>Number of Groups:</label>
+                <input type="number" id="numGroups" min="2" max="10" value="3">
+                <button onclick="generateGroupInputs()">Generate Inputs</button>
+            </div>
+
+            <div id="groupInputs" class="groups-container"></div>
+
+            <div class="input-section">
+                <label>Significance Level (α):</label>
+                <input type="number" id="alphaOneWay" min="0.001" max="0.2" step="0.01" value="0.05">
+            </div>
+
+            <button class="submit-btn" onclick="calculateOneWay()">Calculate One-Way ANOVA</button>
+
+            <div id="oneWayResults" class="results"></div>
+        </div>
+
+        <!-- TWO-WAY ANOVA TAB -->
+        <div id="two-way" class="tab-content">
+            <h2>Two-Way ANOVA</h2>
+            <p>Compare means across two factors with interaction</p>
+            
+            <div class="input-section">
+                <label>Factor A Levels:</label>
+                <input type="number" id="factorALevels" min="2" max="5" value="2">
+                <label>Factor B Levels:</label>
+                <input type="number" id="factorBLevels" min="2" max="5" value="2">
+                <label>Replicates per Cell:</label>
+                <input type="number" id="replicates" min="1" max="10" value="3">
+                <button onclick="generateTwoWayInputs()">Generate Inputs</button>
+            </div>
+
+            <div id="twoWayInputs" class="groups-container"></div>
+
+            <div class="input-section">
+                <label>Significance Level (α):</label>
+                <input type="number" id="alphaTwoWay" min="0.001" max="0.2" step="0.01" value="0.05">
+                <label>
+                    <input type="checkbox" id="includeInteraction" checked> Include Interaction
+                </label>
+            </div>
+
+            <button class="submit-btn" onclick="calculateTwoWay()">Calculate Two-Way ANOVA</button>
+
+            <div id="twoWayResults" class="results"></div>
+        </div>
+
+        <!-- ABOUT TAB -->
+        <div id="about" class="tab-content">
+            <h2>About ANOVA Calculator</h2>
+            <div class="info-box">
+                <h3>Features</h3>
+                <ul>
+                    <li>✅ One-Way ANOVA with post-hoc tests</li>
+                    <li>✅ Two-Way ANOVA with interactions</li>
+                    <li>✅ Effect size calculations (η², ω²)</li>
+                    <li>✅ Post-hoc tests (Tukey, Scheffe, Bonferroni)</li>
+                    <li>✅ Step-by-step calculations</li>
+                    <li>✅ Assumption checks</li>
+                </ul>
+                <h3>How to Use</h3>
+                <ol>
+                    <li>Select One-Way or Two-Way ANOVA</li>
+                    <li>Specify the number of groups/factors</li>
+                    <li>Enter your data</li>
+                    <li>Set significance level (default: 0.05)</li>
+                    <li>Click Calculate</li>
+                </ol>
+                <h3>Interpretation Tips</h3>
+                <ul>
+                    <li>If <strong>p-value &lt; α</strong>, reject null hypothesis (H0)</li>
+                    <li>Post-hoc tests appear when results are significant</li>
+                    <li>Effect size: Small (0.06), Medium (0.14), Large (&gt;0.14)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ANOVA Calculator | v1.0.0</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
